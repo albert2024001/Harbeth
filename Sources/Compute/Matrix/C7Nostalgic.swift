@@ -1,0 +1,27 @@
+//
+//  C7Nostalgic.swift
+//  Harbeth
+//
+//  Created by Condy on 2022/3/3.
+//
+
+import Foundation
+
+/// 怀旧滤镜
+public struct C7Nostalgic: C7FilterProtocol {
+    
+    /// Intensity range, used to adjust the mixing ratio of filters and sources.
+    @ZeroOneRange public var intensity: Float = R.intensityRange.value
+    
+    public var modifier: Modifier {
+        return .compute(kernel: "C7Nostalgic")
+    }
+    
+    public var factors: [Float] {
+        return [intensity]
+    }
+    
+    public init(intensity: Float = R.intensityRange.value) {
+        self.intensity = intensity
+    }
+}
